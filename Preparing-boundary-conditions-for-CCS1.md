@@ -27,7 +27,9 @@ For this example, OBC data are generated using output from a global MOM6 simulat
 
 4. Define the sea surface height (zeta) field to be interpolated to the boundary
 
-    `zeta_south = lov.obc_variable(south,'zeta',geometry='line',obctype='flather',use_locstream=True)`
+    `zeta_south = lov.obc_variable(south,'zeta',geometry='line',\`
+
+    `obctype='flather',use_locstream=True)`
 
      zeta will be the name given to the interpolated field in the file
 
@@ -39,7 +41,9 @@ For this example, OBC data are generated using output from a global MOM6 simulat
 
 6. Now interpolate sea surface heights from the source model 
 
-   `zeta_south.interpolate_from(ssh_data,'ssh',frame=kt,from_global=True,x_coords=xsrc,y_coords=ysrc, drown='ncl')`
+   `zeta_south.interpolate_from(ssh_data,'ssh',frame=kt,from_global=True,\`
+
+   `x_coords=xsrc,y_coords=ysrc, drown='ncl')`
 
 7. And save the data to a file for use by MOM6
 
