@@ -2,7 +2,7 @@
 
 Open boundary conditions for CCS1 are generated using the [brushcutter](https://github.com/raphaeldussin/brushcutter) Python package. Follow the link for installation instructions.
 
-The preprocessing script is contained in [createOBCsegments.py](https://github.com/MJHarrison-GFDL/ESMG-configs/blob/user/mjh/ccs1/ice_ocean_SIS2/CCS1/preprocessing/CreateOBCsegments.py)
+The preprocessing script is [here](https://github.com/MJHarrison-GFDL/ESMG-configs/blob/user/mjh/ccs1/ice_ocean_SIS2/CCS1/preprocessing/CreateOBCsegments.py)
 
 ## Script breakdown ##
 
