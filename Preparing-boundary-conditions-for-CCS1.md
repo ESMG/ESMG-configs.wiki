@@ -46,7 +46,7 @@ For this example, OBC data are generated using output from a global MOM6 simulat
    `ncdf.write_obc_file([south],[zeta_south],[],time,output='obc_CCS1.nc')`
 
 
-![Here](ftp://ftp.gfdl.noaa.gov/pub/pub2/mjh/ESMG/CCS1/obc_ssh.png) is an visualization of the resulting surface heights at the CCS1 domain boundaries.
+! [Here](ftp://ftp.gfdl.noaa.gov/pub/pub2/mjh/ESMG/CCS1/obc_ssh.png) is an visualization of the resulting surface heights at the CCS1 domain boundaries.
 
 
 
