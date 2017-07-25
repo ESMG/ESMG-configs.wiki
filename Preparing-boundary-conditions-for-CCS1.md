@@ -51,7 +51,7 @@ For this example, OBC data are generated using a global MOM6 solution. Here I pr
    `ncdf.write_obc_file([south],[zeta_south],[],time,output='obc_CCS1.nc')`
 
 
-![Sea Surface Heights at CCS1 boundaries](ftp://ftp.gfdl.noaa.gov/pub/mjh/ESMG/CCS1/obc_ssh.png)
+[Sea Surface Heights at CCS1 boundaries](ftp://ftp.gfdl.noaa.gov/pub/pub2/mjh/ESMG/CCS1/obc_ssh.png)
 
 
 
