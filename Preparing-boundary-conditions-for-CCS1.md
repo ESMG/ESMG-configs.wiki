@@ -18,6 +18,21 @@ For this example, OBC data are generated using output from a global MOM6 simulat
 
     `from brushcutter import lib_ioncdf as ncdf  `
 
+    `import netCDF4 as nc`
+
+    `import numpy as np`
+
+    `import subprocess as sp`
+
+2. Define the source and target grids
+
+     `momgrd = 'ocean_hgrid.nc'`
+
+     `srcgrd = 'input_data/ocean_hgrid.nc'`
+
+3. Define the source sea surface height data
+ 
+     `ssh_data = 'input_data/20140101.ocean_month.nc'`
 
 3. Define the boundary using the `los.obc_segment` method
 
@@ -39,15 +54,35 @@ For this example, OBC data are generated using output from a global MOM6 simulat
 
    `ysrc=nc.Dataset(srcgrd).variables['y'][1::2,1::2]`
 
-6. Now interpolate sea surface heights from the source model 
+6. Now interpolate sea surface heights from the source model and save each time level in a separate file
 
-   `zeta_south.interpolate_from(ssh_data,'ssh',frame=kt,from_global=True,\`
+   ` for k in np.arange(12):`
 
-   `x_coords=xsrc,y_coords=ysrc, drown='ncl')`
 
-7. And save the data to a file for use by MOM6
+   `         zeta_south.interpolate_from(ssh_data,'ssh',frame=k,from_global=True,\`
 
-   `ncdf.write_obc_file([south],[zeta_south],[],time,output='obc_CCS1.nc')`
+ 
+   `         x_coords=xsrc,y_coords=ysrc, drown='ncl')`
+
+
+   `         time = zeta_south.timesrc`
+
+
+   `         time.calendar = nc.Dataset(ssh_data).variables['time'].calendar`
+
+
+   `         ncdf.write_obc_file([south],[zeta_south],[],time,output='obc_CCS1_'+str(k).zfill(2)+'.nc')`
+
+
+7. Combine individual netCDF files
+
+    `cmd = 'ncrcat obc_CCS1_??.nc -O -o obc_CCS1.nc'`
+    `sp.call(cmd,shell=True)`
+
+8. Add the modulo attribute to the time axis 
+
+    `cmd = "ncatted -h -a modulo,time,c,c,' ' obc_CCS1.nc"`
+    `sp.call(cmd,shell=True)`
 
 
 [Here](ftp://ftp.gfdl.noaa.gov/pub/pub2/mjh/ESMG/CCS1/obc_ssh.png) is a visualization of the resulting surface heights at the CCS1 domain boundaries.
